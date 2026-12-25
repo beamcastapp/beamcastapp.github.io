@@ -1,0 +1,8 @@
+#EXTM3U
+#EXT-X-VERSION:3
+# Fixture dello scenario S01 sulla LG webOS (issue #848): un HLS in TS cifrato AES-128.
+# UNA SOLA variante, e non è una semplificazione: con due o più il browser di Beamcast apre
+# il picker qualità, e la prova passerebbe anche dalla master ridotta della issue #396.
+# La chiave sta in video.m3u8, a un indirizzo relativo: il perché sta nel README.
+#EXT-X-STREAM-INF:BANDWIDTH=140800,RESOLUTION=1280x720,CODECS="avc1.64001f,mp4a.40.2"
+video.m3u8

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<!--
+  Fixture dello scenario S01 della matrice di regressione sulla LG webOS (issue #848): un HLS
+  in TS cifrato AES-128, con la chiave a un suo indirizzo, che sulla TV arriva solo dal proxy
+  di Beamcast.
+
+  Dal telefono si apre la copia su https://beamcastapp.github.io/s01/: il browser di
+  Beamcast non apre pagine in chiaro (policy di rete, issue #137), quindi servita dal PC
+  questa pagina non si aprirebbe.
+
+  Come si rigenera, che cosa prova e che cosa no, e come si controlla la copia pubblicata:
+  nel README.md di docs/hls-aes128-fixture/.
+
+  La pagina non fa niente di speciale, ed è voluto: dichiara un <video> il cui unico
+  <source> è la master HLS della fixture, col titolo e la copertina che l'app mostra in
+  «In onda». Lo sniffing DOM legge `<source>.src` risolto, quindi il media viene rilevato
+  anche se il telefono non riesce a riprodurlo.
+-->
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Beamcast - fixture HLS AES-128 (S01)</title>
+</head>
+<body>
+  <h1>Fixture S01 - HLS cifrato AES-128</h1>
+
+  <p>
+    Questo video HLS ha i segmenti cifrati <strong>AES-128</strong>, e la chiave a un suo
+    indirizzo, relativo alla playlist: sulla TV la chiave arriva solo dal proxy di Beamcast,
+    che riscrive la playlist. Il video dura 3 minuti: il titolo, il tempo che scorre e un
+    bip al secondo.
+  </p>
+
+  <video title="S01 - HLS AES-128" poster="poster.jpg" controls playsinline width="320">
+    <source src="master.m3u8" type="application/vnd.apple.mpegurl">
+  </video>
+
+  <h2>Se il riquadro qui sopra resta nero</h2>
+  <p>
+    <strong>Non è un guasto della fixture.</strong> Il browser del telefono può non
+    riprodurre l'HLS da solo: l'HLS lo legge il dispositivo di destinazione, non il
+    telefono. Quel che conta per questa prova è che il video compaia nell'elenco dei
+    media rilevati di Beamcast, con il titolo <em>S01 - HLS AES-128</em>.
+  </p>
+
+  <h2>Cosa fare</h2>
+  <ol>
+    <li>Aprire il pannello dei media rilevati e trasmettere questo video sulla riga
+      <strong>LG webOS</strong> della TV.</li>
+    <li>Sulla TV: il logo, il titolo, poi il video a schermo intero, col tempo che scorre
+      e il bip.</li>
+  </ol>
+  <p>Lo scenario completo, col tracciato del proxy atteso, è S01 della matrice di regressione.</p>
+</body>
+</html>
